@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD NAEEM HOSSIAN | Digital Content Creator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        :root {
+            --primary: #1a2a6c;
+            --secondary: #b21f1f;
+            --accent: #fdbb2d;
+            --light: #ffffff;
+            --dark: #333333;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .business-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            padding: 40px 30px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .business-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .language-switcher {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .language-switcher:hover {
+            background: var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .profile-section {
+            margin-bottom: 25px;
+        }
+
+        .profile-image-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 20px;
+        }
+
+        .profile-image {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--primary);
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary);
+        }
+
+        .profile-image-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 5px solid var(--primary);
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .profile-image-placeholder:hover {
+            transform: scale(1.05);
+            border-color: var(--secondary);
+        }
+
+        .upload-overlay {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--accent);
+            color: var(--dark);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .upload-overlay:hover {
+            background: var(--secondary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .name {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .title {
+            font-size: 18px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--dark);
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 0 10px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .contact-text {
+            font-size: 16px;
+            color: var(--dark);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 20px;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            background: var(--secondary);
+        }
+
+        .nfc-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .save-contact-btn {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .save-contact-btn:hover {
+            background: #f7a800;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Hidden file input */
+        #photoUpload {
+            display: none;
+        }
+
+        /* RTL Support */
+        .rtl {
+            direction: rtl;
+            text-align: right;
+        }
+
+        .rtl .contact-item {
+            flex-direction: row-reverse;
+        }
+
+        .rtl .contact-icon {
+            margin-right: 0;
+            margin-left: 15px;
+        }
+
+        .rtl .social-links {
+            flex-direction: row-reverse;
+        }
+
+        .rtl .language-switcher {
+            right: auto;
+            left: 20px;
+        }
+
+        .rtl .upload-overlay {
+            right: auto;
+            left: 5px;
+        }
+
+        @media (max-width: 480px) {
+            .business-card {
+                padding: 30px 20px;
+            }
+            
+            .profile-image-container {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .name {
+                font-size: 28px;
+            }
+            
+            .title {
+                font-size: 16px;
+            }
+            
+            .contact-text {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="business-card" id="businessCard">
+        <button class="language-switcher" id="languageSwitcher">العربية</button>
+        
+        <div class="profile-section">
+            <div class="profile-image-container">
+                <!-- Profile Image - Replace src with your actual photo -->
+                <img src="profile-img.jpg" 
+                     alt="MD Naeem Hossian" 
+                     class="profile-image" 
+                     id="profileImage"
+                     onerror="this.style.display='none'; document.getElementById('profilePlaceholder').style.display='flex';">
+                
+                <!-- Fallback placeholder -->
+                <div class="profile-image-placeholder" id="profilePlaceholder" style="display: none;">
+                    MD NAEEM HOSSIAN
+                </div>
+                
+                <!-- Upload button overlay -->
+                
+                
+                <!-- Hidden file input -->
+                <input type="file" id="photoUpload" accept="image/*">
+            </div>
+            
+            <h1 class="name" id="name">MD NAEEM HOSSIAN</h1>
+            <p class="title" id="title">Digital Content Creator</p>
+            <p class="description" id="description">YouTube Creator | Crafting creative ideas that inspire, entertain, and connect with every viewer.</p>
+        </div>
+        
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <div class="contact-text">habitsk50@gmail.com</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <div class="contact-text">+966530276278</div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-text" id="location">Taif, Saudi Arabia</div>
+            </div>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://www.facebook.com/MdNaeemHossiian" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://wa.me/966530276278" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-whatsapp"></i>
+            </a>
+            <a href="https://www.instagram.com/md_naeem_hossian" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://www.youtube.com/@munshiscreationbd" class="social-link" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i>
+            </a>
+        </div>
+        
+        <div class="nfc-badge">
+            <i class="fas fa-wifi"></i>
+            <span id="nfcText">Business Card</span>
+        </div>
+        
+        <button class="save-contact-btn" id="saveContact">
+            <i class="fas fa-download"></i>
+            <span id="saveText">Save Contact</span>
+        </button>
+    </div>
+
+    <script>
+        // Language content
+        const content = {
+            en: {
+                name: "MD NAEEM HOSSIAN",
+                title: "Digital Content Creator",
+                description: "YouTube Creator | Crafting creative ideas that inspire, entertain, and connect with every viewer.",
+                location: "Taif, Saudi Arabia",
+                nfcText: "Business Card",
+                saveText: "Save Contact",
+                switchText: "العربية"
+            },
+            ar: {
+                name: "محمد نعيم حسين",
+                title: "منشئ محتوى رقمي",
+                description: "منشئ محتوى على يوتيوب | أصنع أفكارًا إبداعية تلهم وترفه وتتواصل مع كل مشاهد",
+                location: "الطائف، المملكة العربية السعودية",
+                nfcText: "بطاقة عمل ",
+                saveText: "حفظ جهة الاتصال",
+                switchText: "English"
+            }
+        };
+
+        // DOM elements
+        const businessCard = document.getElementById('businessCard');
+        const languageSwitcher = document.getElementById('languageSwitcher');
+        const nameElement = document.getElementById('name');
+        const titleElement = document.getElementById('title');
+        const descriptionElement = document.getElementById('description');
+        const locationElement = document.getElementById('location');
+        const nfcTextElement = document.getElementById('nfcText');
+        const saveTextElement = document.getElementById('saveText');
+        const saveContactBtn = document.getElementById('saveContact');
+        const profileImage = document.getElementById('profileImage');
+        const profilePlaceholder = document.getElementById('profilePlaceholder');
+        const photoUpload = document.getElementById('photoUpload');
+
+        // Check if browser language is Arabic
+        let isArabic = navigator.language.startsWith('ar');
+
+        // Function to update language
+        function updateLanguage() {
+            const lang = isArabic ? 'ar' : 'en';
+            
+            // Update text content
+            nameElement.textContent = content[lang].name;
+            titleElement.textContent = content[lang].title;
+            descriptionElement.textContent = content[lang].description;
+            locationElement.textContent = content[lang].location;
+            nfcTextElement.textContent = content[lang].nfcText;
+            saveTextElement.textContent = content[lang].saveText;
+            languageSwitcher.textContent = content[lang].switchText;
+            
+            // Update direction
+            if (isArabic) {
+                businessCard.classList.add('rtl');
+            } else {
+                businessCard.classList.remove('rtl');
+            }
+        }
+
+        // Initialize language
+        updateLanguage();
+
+        // Language switcher event
+        languageSwitcher.addEventListener('click', function() {
+            isArabic = !isArabic;
+            updateLanguage();
+        });
+
+        // Save contact functionality
+        saveContactBtn.addEventListener('click', function() {
+            const name = nameElement.textContent;
+            const title = titleElement.textContent;
+            const email = "habitsk50@gmail.com";
+            const phone = "+966530276278";
+            const location = locationElement.textContent;
+            
+            // Create vCard content
+            const vCard = `BEGIN:VCARD
+VERSION:3.0
+FN:${name}
+TITLE:${title}
+EMAIL:${email}
+TEL:${phone}
+ADR:;;${location}
+END:VCARD`;
+            
+            // Create and download file
+            const blob = new Blob([vCard], { type: 'text/vcard' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${name.replace(/\s+/g, '_')}.vcf`;
+            document.body.appendChild(a);
+            a.click();
+            
+            // Clean up
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 100);
+            
+            // Show confirmation
+            const message = isArabic ? 
+                `تم حفظ معلومات الاتصال لـ ${name} على جهازك!` : 
+                `Contact information for ${name} has been saved to your device!`;
+            alert(message);
+        });
+
+        // Photo upload functionality
+        photoUpload.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    profileImage.src = e.target.result;
+                    profileImage.style.display = 'block';
+                    profilePlaceholder.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Add entrance animation
+        document.addEventListener('DOMContentLoaded', function() {
+            businessCard.style.opacity = '0';
+            businessCard.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                businessCard.style.transition = 'all 0.5s ease';
+                businessCard.style.opacity = '1';
+                businessCard.style.transform = 'translateY(0)';
+            }, 100);
+
+            // Check if profile image loads successfully
+            profileImage.onload = function() {
+                profileImage.style.display = 'block';
+                profilePlaceholder.style.display = 'none';
+            };
+
+            profileImage.onerror = function() {
+                profileImage.style.display = 'none';
+                profilePlaceholder.style.display = 'flex';
+            };
+        });
+    </script>
+</body>
+</html>
