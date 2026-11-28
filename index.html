@@ -1,536 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MD NAEEM HOSSIAN | Digital Content Creator</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', system-ui, sans-serif;
-        }
-
-        :root {
-            --primary: #1a2a6c;
-            --secondary: #b21f1f;
-            --accent: #fdbb2d;
-            --light: #ffffff;
-            --dark: #333333;
-        }
-
-        body {
-            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
-            min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .business-card {
-            background: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            padding: 40px 30px;
-            width: 100%;
-            max-width: 420px;
-            text-align: center;
-            position: relative;
-            overflow: hidden;
-            transition: transform 0.3s ease;
-        }
-
-        .business-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .language-switcher {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-weight: 600;
-            font-size: 14px;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        .language-switcher:hover {
-            background: var(--secondary);
-            transform: scale(1.05);
-        }
-
-        .profile-section {
-            margin-bottom: 25px;
-        }
-
-        .profile-image-container {
-            position: relative;
-            width: 180px;
-            height: 180px;
-            margin: 0 auto 20px;
-        }
-
-        .profile-image {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 5px solid var(--primary);
-            object-fit: cover;
-            transition: all 0.3s ease;
-        }
-
-        .profile-image:hover {
-            transform: scale(1.05);
-            border-color: var(--secondary);
-        }
-
-        .profile-image-placeholder {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 5px solid var(--primary);
-            background: linear-gradient(45deg, var(--primary), var(--accent));
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 16px;
-            font-weight: bold;
-            transition: all 0.3s ease;
-        }
-
-        .profile-image-placeholder:hover {
-            transform: scale(1.05);
-            border-color: var(--secondary);
-        }
-
-        .upload-overlay {
-            position: absolute;
-            bottom: 5px;
-            right: 5px;
-            background: var(--accent);
-            color: var(--dark);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 18px;
-        }
-
-        .upload-overlay:hover {
-            background: var(--secondary);
-            color: white;
-            transform: scale(1.1);
-        }
-
-        .name {
-            font-size: 32px;
-            font-weight: 800;
-            color: var(--primary);
-            margin-bottom: 5px;
-        }
-
-        .title {
-            font-size: 18px;
-            color: var(--secondary);
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-
-        .description {
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--dark);
-            margin-bottom: 30px;
-            padding: 0 10px;
-        }
-
-        .contact-info {
-            margin-bottom: 30px;
-            text-align: left;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            margin-bottom: 15px;
-            padding: 0 10px;
-        }
-
-        .contact-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 15px;
-            flex-shrink: 0;
-        }
-
-        .contact-text {
-            font-size: 16px;
-            color: var(--dark);
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        .social-link {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            font-size: 20px;
-        }
-
-        .social-link:hover {
-            transform: translateY(-5px) scale(1.1);
-            background: var(--secondary);
-        }
-
-        .nfc-badge {
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white;
-            padding: 12px 25px;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            font-weight: 700;
-            margin-bottom: 20px;
-            font-size: 16px;
-        }
-
-        .save-contact-btn {
-            background: var(--accent);
-            color: var(--dark);
-            border: none;
-            padding: 15px 30px;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            margin-top: 10px;
-        }
-
-        .save-contact-btn:hover {
-            background: #f7a800;
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-        }
-
-        /* Hidden file input */
-        #photoUpload {
-            display: none;
-        }
-
-        /* RTL Support */
-        .rtl {
-            direction: rtl;
-            text-align: right;
-        }
-
-        .rtl .contact-item {
-            flex-direction: row-reverse;
-        }
-
-        .rtl .contact-icon {
-            margin-right: 0;
-            margin-left: 15px;
-        }
-
-        .rtl .social-links {
-            flex-direction: row-reverse;
-        }
-
-        .rtl .language-switcher {
-            right: auto;
-            left: 20px;
-        }
-
-        .rtl .upload-overlay {
-            right: auto;
-            left: 5px;
-        }
-
-        @media (max-width: 480px) {
-            .business-card {
-                padding: 30px 20px;
-            }
-            
-            .profile-image-container {
-                width: 150px;
-                height: 150px;
-            }
-            
-            .name {
-                font-size: 28px;
-            }
-            
-            .title {
-                font-size: 16px;
-            }
-            
-            .contact-text {
-                font-size: 14px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Meet MD Naeem Hossian, a digital content creator sharing stories and creative ideas from Taif, Saudi Arabia.">
+  <title>MD Naeem Hossian — Digital Creator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root{color-scheme:light;--paper:#f5f3ee;--ink:#20231f;--muted:#72766f;--line:#deded6;--accent:#285c46;--accent-soft:#e4ebe3;--sun:#d9a94e;--white:#fff;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}a{color:inherit}button{font:inherit}.shell{width:min(1180px,calc(100% - 64px));margin:auto}.topbar{height:78px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.04em;text-decoration:none}.brand span{color:var(--accent)}.nav{display:flex;align-items:center;gap:34px}.nav a{font-size:12px;text-transform:uppercase;letter-spacing:.1em;text-decoration:none;color:var(--muted);transition:color .2s}.nav a:hover{color:var(--accent)}.lang{border:1px solid var(--line);border-radius:999px;background:transparent;padding:9px 14px;color:var(--ink);font-size:12px;cursor:pointer;transition:.2s}.lang:hover{background:var(--accent);border-color:var(--accent);color:white}.hero{min-height:620px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:7%;padding:62px 0 72px}.eyebrow{display:flex;align-items:center;gap:10px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.pulse{width:8px;height:8px;border-radius:50%;background:#68a178;box-shadow:0 0 0 5px #68a17820;animation:pulse 2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 9px #68a17800}}h1{max-width:670px;margin:24px 0 18px;font-family:var(--serif);font-size:clamp(54px,7.4vw,98px);line-height:.99;letter-spacing:-.065em;font-weight:500}h1 em{font-weight:500;color:var(--accent)}.hero-copy{max-width:485px;color:var(--muted);font-size:16px;line-height:1.8}.role-line{height:32px;margin:23px 0 25px;color:var(--accent);font-weight:600;font-size:14px}.role-word{display:inline-block;min-width:170px;animation:word-in .35s ease}@keyframes word-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.actions{display:flex;gap:12px;flex-wrap:wrap}.button{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:14px 20px;text-decoration:none;font-size:13px;font-weight:700;transition:transform .2s,background .2s}.button:hover{transform:translateY(-3px)}.button-primary{background:var(--accent);color:white}.button-primary:hover{background:#1e4937}.button-secondary{border:1px solid var(--line);background:transparent}.button-secondary:hover{border-color:var(--accent);color:var(--accent)}.portrait-wrap{position:relative;max-width:440px;justify-self:end;width:100%;padding:14px 14px 42px 0}.portrait-wrap:before{content:"";position:absolute;inset:0 0 27px 30px;border:1px solid var(--accent);border-radius:48% 48% 8px 8px;transform:rotate(3deg)}.portrait{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 35%;border-radius:48% 48% 8px 8px;filter:saturate(.8);box-shadow:0 24px 65px #20231f1a}.portrait-note{position:absolute;right:-8px;bottom:57px;background:var(--white);padding:15px 18px;box-shadow:0 10px 30px #20231f12;border-radius:4px;display:flex;align-items:center;gap:11px;font-size:11px;color:var(--muted)}.note-icon{width:32px;height:32px;background:var(--accent-soft);display:grid;place-items:center;border-radius:50%;color:var(--accent)}.section{padding:74px 0;border-top:1px solid var(--line)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.section-kicker{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(34px,4.5vw,54px);line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:12px 0 0}.section-intro{max-width:340px;color:var(--muted);line-height:1.7;font-size:14px}.feature-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.feature{min-height:210px;padding:24px;background:#eeede7;border:1px solid transparent;transition:transform .25s,border-color .25s,background .25s}.feature:hover{transform:translateY(-5px);border-color:#c9d8ca;background:#f9f8f4}.feature-icon{width:40px;height:40px;display:grid;place-items:center;color:var(--accent);background:var(--accent-soft);border-radius:50%;font-size:15px}.feature h3{font-size:16px;margin:25px 0 8px}.feature p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}.connect{background:var(--accent);color:white;padding:54px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}.connect .section-kicker{color:#c9dec9}.connect h2{margin:12px 0 8px;color:white}.connect p{margin:0;color:#e3ece4;font-size:14px}.connect .button{background:white;color:var(--accent);white-space:nowrap}.socials{display:flex;gap:9px;margin-top:26px}.social{display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffff55;border-radius:50%;color:white;text-decoration:none;transition:.2s}.social:hover{background:white;color:var(--accent);transform:translateY(-3px)}.footer{padding:24px 0 32px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px}.footer a{text-decoration:none}.reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:translateY(0)}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);padding:12px 18px;background:var(--ink);color:white;border-radius:999px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}[dir=rtl] .topbar,[dir=rtl] .section-head,[dir=rtl] .footer{direction:rtl}[dir=rtl] .connect{direction:rtl}
+    @media(max-width:760px){.shell{width:min(100% - 38px,560px)}.topbar{height:68px}.nav{gap:14px}.nav a{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:54px 0 56px}.hero-content{order:1}.portrait-wrap{order:0;justify-self:center;max-width:320px;width:82%;padding-right:12px}.portrait-note{right:-16px;bottom:48px}.hero h1{font-size:clamp(56px,14vw,82px);margin-top:19px}.section{padding:55px 0}.section-head{align-items:flex-start;flex-direction:column;gap:10px}.feature-grid{grid-template-columns:1fr}.feature{min-height:auto}.feature h3{margin-top:17px}.connect{padding:34px 25px;grid-template-columns:1fr}.connect .button{justify-self:start}.footer{flex-direction:column;gap:7px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
 </head>
 <body>
-    <div class="business-card" id="businessCard">
-        <button class="language-switcher" id="languageSwitcher">العربية</button>
-        
-        <div class="profile-section">
-            <div class="profile-image-container">
-                <!-- Profile Image - Replace src with your actual photo -->
-                <img src="profile-img.jpg" 
-                     alt="MD Naeem Hossian" 
-                     class="profile-image" 
-                     id="profileImage"
-                     onerror="this.style.display='none'; document.getElementById('profilePlaceholder').style.display='flex';">
-                
-                <!-- Fallback placeholder -->
-                <div class="profile-image-placeholder" id="profilePlaceholder" style="display: none;">
-                    MD NAEEM HOSSIAN
-                </div>
-                
-                <!-- Upload button overlay -->
-                
-                
-                <!-- Hidden file input -->
-                <input type="file" id="photoUpload" accept="image/*">
-            </div>
-            
-            <h1 class="name" id="name">MD NAEEM HOSSIAN</h1>
-            <p class="title" id="title">Digital Content Creator</p>
-            <p class="description" id="description">YouTube Creator | Crafting creative ideas that inspire, entertain, and connect with every viewer.</p>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MD Naeem Hossian home">naeem<span>.</span></a>
+      <nav class="nav" aria-label="Main navigation"><a href="#about" data-en="About" data-ar="نبذة">About</a><a href="#connect" data-en="Connect" data-ar="تواصل">Connect</a><button class="lang" id="languageSwitcher" type="button" aria-label="Switch language">العربية</button></nav>
+    </header>
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="pulse" aria-hidden="true"></span><span data-en="Digital creator · Taif, Saudi Arabia" data-ar="صانع محتوى رقمي · الطائف، السعودية">Digital creator · Taif, Saudi Arabia</span></div>
+          <h1 data-en-html="Stories made to <em>connect.</em>" data-ar-html="قصص تُلهم <em>وتتواصل.</em>">Stories made to <em>connect.</em></h1>
+          <p class="hero-copy" data-en="Hello, I’m MD Naeem Hossian. I create videos and share thoughtful ideas made to inspire, entertain, and bring people closer." data-ar="مرحبًا، أنا محمد نعيم حسين. أصنع مقاطع الفيديو وأشارك أفكارًا ملهمة وممتعة تقرّب الناس من بعضهم.">Hello, I’m MD Naeem Hossian. I create videos and share thoughtful ideas made to inspire, entertain, and bring people closer.</p>
+          <div class="role-line"><span data-en="I’m a" data-ar="أنا">I’m a</span> <span class="role-word" id="roleWord">YouTube creator</span></div>
+          <div class="actions"><a class="button button-primary" href="https://www.youtube.com/@munshiscreationbd" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i><span data-en="Watch my videos" data-ar="شاهد مقاطعي">Watch my videos</span></a><a class="button button-secondary" href="#connect"><i class="far fa-paper-plane" aria-hidden="true"></i><span data-en="Let’s connect" data-ar="لنتواصل">Let’s connect</span></a></div>
         </div>
-        
-        <div class="contact-info">
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fas fa-envelope"></i>
-                </div>
-                <div class="contact-text">habitsk50@gmail.com</div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fas fa-phone"></i>
-                </div>
-                <div class="contact-text">+966530276278</div>
-            </div>
-            <div class="contact-item">
-                <div class="contact-icon">
-                    <i class="fas fa-map-marker-alt"></i>
-                </div>
-                <div class="contact-text" id="location">Taif, Saudi Arabia</div>
-            </div>
+        <div class="portrait-wrap reveal"><img src="profile-img.jpg" alt="Portrait of MD Naeem Hossian" class="portrait"><div class="portrait-note"><span class="note-icon"><i class="fas fa-location-dot" aria-hidden="true"></i></span><span data-en="Based in Taif, Saudi Arabia" data-ar="مقيم في الطائف، السعودية">Based in Taif, Saudi Arabia</span></div></div>
+      </section>
+      <section class="section" id="about">
+        <div class="section-head reveal"><div><div class="section-kicker" data-en="A little about what I do" data-ar="نبذة عمّا أقدمه">A little about what I do</div><h2 data-en="Ideas, stories, and a little creativity." data-ar="أفكار وقصص ولمسة من الإبداع.">Ideas, stories, and a little creativity.</h2></div><p class="section-intro" data-en="Creating content is how I explore the world, share what I learn, and build a genuine connection with every viewer." data-ar="صناعة المحتوى طريقتي لاستكشاف العالم ومشاركة ما أتعلمه والتواصل بصدق مع كل مشاهد.">Creating content is how I explore the world, share what I learn, and build a genuine connection with every viewer.</p></div>
+        <div class="feature-grid">
+          <article class="feature reveal"><div class="feature-icon"><i class="fas fa-video" aria-hidden="true"></i></div><h3 data-en="Video creation" data-ar="صناعة الفيديو">Video creation</h3><p data-en="From a first idea to a finished video, I love making stories worth watching." data-ar="من الفكرة الأولى إلى الفيديو النهائي، أحب صناعة قصص تستحق المشاهدة.">From a first idea to a finished video, I love making stories worth watching.</p></article>
+          <article class="feature reveal"><div class="feature-icon"><i class="far fa-lightbulb" aria-hidden="true"></i></div><h3 data-en="Creative ideas" data-ar="أفكار إبداعية">Creative ideas</h3><p data-en="Finding fresh perspectives and turning everyday moments into something meaningful." data-ar="أبحث عن زوايا جديدة وأحوّل اللحظات اليومية إلى شيء مميز.">Finding fresh perspectives and turning everyday moments into something meaningful.</p></article>
+          <article class="feature reveal"><div class="feature-icon"><i class="fas fa-users" aria-hidden="true"></i></div><h3 data-en="Real connection" data-ar="تواصل حقيقي">Real connection</h3><p data-en="The best part of creating is sharing the journey with a curious, growing community." data-ar="أجمل ما في صناعة المحتوى هو مشاركة الرحلة مع مجتمع فضولي ومتنامٍ.">The best part of creating is sharing the journey with a curious, growing community.</p></article>
         </div>
-        
-        <div class="social-links">
-            <a href="https://www.facebook.com/MdNaeemHossiian" class="social-link" target="_blank" rel="noopener">
-                <i class="fab fa-facebook-f"></i>
-            </a>
-            <a href="https://wa.me/966530276278" class="social-link" target="_blank" rel="noopener">
-                <i class="fab fa-whatsapp"></i>
-            </a>
-            <a href="https://www.instagram.com/md_naeem_hossian" class="social-link" target="_blank" rel="noopener">
-                <i class="fab fa-instagram"></i>
-            </a>
-            <a href="https://www.youtube.com/@munshiscreationbd" class="social-link" target="_blank" rel="noopener">
-                <i class="fab fa-youtube"></i>
-            </a>
-        </div>
-        
-        <div class="nfc-badge">
-            <i class="fas fa-wifi"></i>
-            <span id="nfcText">Business Card</span>
-        </div>
-        
-        <button class="save-contact-btn" id="saveContact">
-            <i class="fas fa-download"></i>
-            <span id="saveText">Save Contact</span>
-        </button>
-    </div>
-
-    <script>
-        // Language content
-        const content = {
-            en: {
-                name: "MD NAEEM HOSSIAN",
-                title: "Digital Content Creator",
-                description: "YouTube Creator | Crafting creative ideas that inspire, entertain, and connect with every viewer.",
-                location: "Taif, Saudi Arabia",
-                nfcText: "Business Card",
-                saveText: "Save Contact",
-                switchText: "العربية"
-            },
-            ar: {
-                name: "محمد نعيم حسين",
-                title: "منشئ محتوى رقمي",
-                description: "منشئ محتوى على يوتيوب | أصنع أفكارًا إبداعية تلهم وترفه وتتواصل مع كل مشاهد",
-                location: "الطائف، المملكة العربية السعودية",
-                nfcText: "بطاقة عمل ",
-                saveText: "حفظ جهة الاتصال",
-                switchText: "English"
-            }
-        };
-
-        // DOM elements
-        const businessCard = document.getElementById('businessCard');
-        const languageSwitcher = document.getElementById('languageSwitcher');
-        const nameElement = document.getElementById('name');
-        const titleElement = document.getElementById('title');
-        const descriptionElement = document.getElementById('description');
-        const locationElement = document.getElementById('location');
-        const nfcTextElement = document.getElementById('nfcText');
-        const saveTextElement = document.getElementById('saveText');
-        const saveContactBtn = document.getElementById('saveContact');
-        const profileImage = document.getElementById('profileImage');
-        const profilePlaceholder = document.getElementById('profilePlaceholder');
-        const photoUpload = document.getElementById('photoUpload');
-
-        // Check if browser language is Arabic
-        let isArabic = navigator.language.startsWith('ar');
-
-        // Function to update language
-        function updateLanguage() {
-            const lang = isArabic ? 'ar' : 'en';
-            
-            // Update text content
-            nameElement.textContent = content[lang].name;
-            titleElement.textContent = content[lang].title;
-            descriptionElement.textContent = content[lang].description;
-            locationElement.textContent = content[lang].location;
-            nfcTextElement.textContent = content[lang].nfcText;
-            saveTextElement.textContent = content[lang].saveText;
-            languageSwitcher.textContent = content[lang].switchText;
-            
-            // Update direction
-            if (isArabic) {
-                businessCard.classList.add('rtl');
-            } else {
-                businessCard.classList.remove('rtl');
-            }
-        }
-
-        // Initialize language
-        updateLanguage();
-
-        // Language switcher event
-        languageSwitcher.addEventListener('click', function() {
-            isArabic = !isArabic;
-            updateLanguage();
-        });
-
-        // Save contact functionality
-        saveContactBtn.addEventListener('click', function() {
-            const name = nameElement.textContent;
-            const title = titleElement.textContent;
-            const email = "habitsk50@gmail.com";
-            const phone = "+966530276278";
-            const location = locationElement.textContent;
-            
-            // Create vCard content
-            const vCard = `BEGIN:VCARD
-VERSION:3.0
-FN:${name}
-TITLE:${title}
-EMAIL:${email}
-TEL:${phone}
-ADR:;;${location}
-END:VCARD`;
-            
-            // Create and download file
-            const blob = new Blob([vCard], { type: 'text/vcard' });
-            const url = URL.createObjectURL(blob);
-            
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${name.replace(/\s+/g, '_')}.vcf`;
-            document.body.appendChild(a);
-            a.click();
-            
-            // Clean up
-            setTimeout(() => {
-                document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-            }, 100);
-            
-            // Show confirmation
-            const message = isArabic ? 
-                `تم حفظ معلومات الاتصال لـ ${name} على جهازك!` : 
-                `Contact information for ${name} has been saved to your device!`;
-            alert(message);
-        });
-
-        // Photo upload functionality
-        photoUpload.addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    profileImage.src = e.target.result;
-                    profileImage.style.display = 'block';
-                    profilePlaceholder.style.display = 'none';
-                };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Add entrance animation
-        document.addEventListener('DOMContentLoaded', function() {
-            businessCard.style.opacity = '0';
-            businessCard.style.transform = 'translateY(20px)';
-            
-            setTimeout(() => {
-                businessCard.style.transition = 'all 0.5s ease';
-                businessCard.style.opacity = '1';
-                businessCard.style.transform = 'translateY(0)';
-            }, 100);
-
-            // Check if profile image loads successfully
-            profileImage.onload = function() {
-                profileImage.style.display = 'block';
-                profilePlaceholder.style.display = 'none';
-            };
-
-            profileImage.onerror = function() {
-                profileImage.style.display = 'none';
-                profilePlaceholder.style.display = 'flex';
-            };
-        });
-    </script>
+      </section>
+      <section class="section" id="connect">
+        <div class="connect reveal"><div><div class="section-kicker" data-en="Have something in mind?" data-ar="هل لديك فكرة؟">Have something in mind?</div><h2 data-en="Let’s make something meaningful." data-ar="لنصنع شيئًا مميزًا معًا.">Let’s make something meaningful.</h2><p data-en="For collaborations, ideas, or just to say hello — my inbox is open." data-ar="للتعاون أو مشاركة الأفكار أو إلقاء التحية — بريدي مفتوح.">For collaborations, ideas, or just to say hello — my inbox is open.</p><div class="socials" aria-label="Social media"><a class="social" href="https://www.facebook.com/MdNaeemHossiian" aria-label="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f" aria-hidden="true"></i></a><a class="social" href="https://wa.me/966530276278" aria-label="WhatsApp" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i></a><a class="social" href="https://www.instagram.com/md_naeem_hossian" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram" aria-hidden="true"></i></a><a class="social" href="https://www.youtube.com/@munshiscreationbd" aria-label="YouTube" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube" aria-hidden="true"></i></a></div></div><div class="actions"><a class="button" href="mailto:habitsk50@gmail.com"><i class="far fa-envelope" aria-hidden="true"></i><span data-en="Email me" data-ar="راسلني">Email me</span></a><button class="button" id="saveContact" type="button"><i class="fas fa-address-card" aria-hidden="true"></i><span data-en="Save contact" data-ar="حفظ جهة الاتصال">Save contact</span></button></div></div>
+      </section>
+    </main>
+    <footer class="footer"><span>© <span id="year"></span> MD Naeem Hossian</span><a href="mailto:habitsk50@gmail.com">habitsk50@gmail.com</a><span data-en="Made with care in Taif" data-ar="صُنع بعناية في الطائف">Made with care in Taif</span></footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const languageSwitcher=document.getElementById('languageSwitcher');
+    const toast=document.getElementById('toast');
+    let isArabic=false;
+    const translations={en:{roles:['YouTube creator','storyteller','idea enthusiast'],copied:'Email address copied',saved:'Contact card downloaded'},ar:{roles:['صانع محتوى يوتيوب','راوي قصص','محب للأفكار'],copied:'تم نسخ البريد الإلكتروني',saved:'تم تنزيل بطاقة جهة الاتصال'}};
+    function updateLanguage(){const lang=isArabic?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=isArabic?'rtl':'ltr';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=el.dataset[lang]});document.querySelectorAll('[data-en-html]').forEach(el=>{el.innerHTML=el.dataset[`${lang}Html`]});languageSwitcher.textContent=isArabic?'English':'العربية';languageSwitcher.setAttribute('aria-label',isArabic?'Switch to English':'Switch to Arabic');roleIndex=0;document.getElementById('roleWord').textContent=translations[lang].roles[0]}
+    languageSwitcher.addEventListener('click',()=>{isArabic=!isArabic;updateLanguage()});
+    let roleIndex=0;setInterval(()=>{const roles=translations[isArabic?'ar':'en'].roles;roleIndex=(roleIndex+1)%roles.length;const word=document.getElementById('roleWord');word.classList.remove('role-word');void word.offsetWidth;word.classList.add('role-word');word.textContent=roles[roleIndex]},2600);
+    document.getElementById('year').textContent=new Date().getFullYear();
+    document.getElementById('saveContact').addEventListener('click',()=>{const card=['BEGIN:VCARD','VERSION:3.0','FN:MD Naeem Hossian','TITLE:Digital Content Creator','EMAIL:habitsk50@gmail.com','TEL;TYPE=CELL:+966530276278','ADR:;;Taif;Saudi Arabia;;;','URL:https://www.youtube.com/@munshiscreationbd','END:VCARD'].join('\r\n');const url=URL.createObjectURL(new Blob([card],{type:'text/vcard;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download='MD_Naeem_Hossian.vcf';link.click();URL.revokeObjectURL(url);showToast(translations[isArabic?'ar':'en'].saved)});
+    function showToast(message){toast.textContent=message;toast.classList.add('show');window.setTimeout(()=>toast.classList.remove('show'),2400)}
+    if(navigator.clipboard){document.querySelectorAll('a[href="mailto:habitsk50@gmail.com"]').forEach(link=>link.addEventListener('contextmenu',async event=>{event.preventDefault();try{await navigator.clipboard.writeText('habitsk50@gmail.com');showToast(translations[isArabic?'ar':'en'].copied)}catch{window.location.href='mailto:habitsk50@gmail.com'}}))}
+    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+  </script>
 </body>
 </html>
